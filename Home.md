@@ -1,4 +1,4 @@
-8.3 
+8.3  
 1 如何读取 post 数据, 以及怎么用json解析请求数据?
 
 	`data, _ := ioutil.ReadAll(req.Body)  // 请求数据放在 req.Body里, 直接用 ioutil.ReadAll 读即可`
@@ -13,3 +13,9 @@
 　　　　}  
 并且对post请求参数里的大小写不敏感,比如下面的数据也能正常解析:  
 　　{"tIme":1234,"auThorID":345}
+
+2 redis   
+　　sudo apt install redis-server  
+　　redis-server //启动server  
+　　redis-cli    //用客户端访问  
+3 mongodb  
