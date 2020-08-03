@@ -5,7 +5,7 @@
 	`req.Body.Close()`
 	`var g gift`
 	`err := json.Unmarshal([]byte(data), &g)`
-要注意的是 结构体 gift 里的需要解析的字段首字母一定要是大写的,否则json.Unmarshal会忽略该字段:　　
+要注意的是 结构体 gift 里的需要解析的字段首字母一定要是大写的,否则json.Unmarshal会忽略该字段:    
 　　　　type gift struct {  
 　　　　　　AuthorID string  
 　　　　　　Worth    string  
