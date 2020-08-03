@@ -19,3 +19,4 @@
 　　redis-server //启动server  
 　　redis-cli    //用客户端访问  
 3 mongodb  
+　　https://www.cnblogs.com/shileima/p/7823434.html
