@@ -11,4 +11,5 @@
 　　　　　　Worth    string  
 　　　　　　Time     string  
 　　　　}  
-
+并且对post请求参数里的大小写不敏感,比如下面的数据也能正常解析:  
+　　{"tIme":1234,"auThorID":345}
