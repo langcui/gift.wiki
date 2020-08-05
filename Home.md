@@ -1,3 +1,8 @@
+8.5  
+1 如何导入当前项目下的包?  
+答: 跟其他语言一样: import  "./models/entitys" //当前目录下的entitys  
+https://studygolang.com/articles/9273  
+
 8.3  
 1 如何读取 post 数据, 以及怎么用json解析请求数据?
 
