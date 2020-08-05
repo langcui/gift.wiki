@@ -1,6 +1,8 @@
 8.5  
 1 如何导入当前项目下的包?  
 答: 跟其他语言一样: import  "./models/entitys" //当前目录下的entitys  
+当然也可以把写好的组件放入$GoPath的src中，这样就不需要关心目录是哪一层，只需要类似这样调用就好了：  
+import  "myproject/controllers" //这里就是自己项目的名字+包名   
 https://studygolang.com/articles/9273  
 
 8.3  
