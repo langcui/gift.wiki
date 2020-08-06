@@ -4,6 +4,11 @@ Go 函数的返回值或结果 “形参” 可被命名，并作为常规变量
 由于被命名的结果已经初始化，且已经关联至无参数的返回，它们就能让代码简单而清晰。 下面的 io.ReadFull 就是个很好的例子：  
  `func ReadFull(r Reader, buf []byte) (n int, err error) {} `
 
+2 redis 的zset在score 相同时，默认是按字典排序的，如何使用自定义排序？  
+答：score相同时, redis默认按字典排序, 如果希望按时间排序, 可以将 uint(score) 按如下方式改造  
+a. 按时间倒序: 改成 float(score . timestamp)  
+b. 按时间正序: 改成 float(score . (maxtimestamp - timestamp))  
+
 
 8.5  
 1 如何导入当前项目下的包?  
