@@ -42,7 +42,8 @@ c.数组的大小是其类型的一部分,所以类型[10]int 和 [20]int 是不
 但这不是Go的习惯用法, 切片才是.  
 
 6 Go 中的大部分数组编程都是通过切片来完成的。  
-https://learnku.com/docs/effective-go/2020/data/6243  
+https://learnku.com/docs/effective-go/2020/data/6243   
+切片和映射都是引用类型，如果将映射传入函数，并且修改了该映射的内容，那么这个修改对调用者同样可见。  
 
 
 8.5  
