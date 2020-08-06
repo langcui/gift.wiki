@@ -8,6 +8,17 @@ Go 函数的返回值或结果 “形参” 可被命名，并作为常规变量
 答：score相同时, redis默认按字典排序, 如果希望按时间排序, 可以将 uint(score) 按如下方式改造  
 a. 按时间倒序: 改成 float(score . timestamp)  
 b. 按时间正序: 改成 float(score . (maxtimestamp - timestamp))  
+  
+3 Go语言的"逃逸分析": 为什么函数可以返回一个局部变量的地址?     
+func NewFile(fd int, name string) *File {    
+    f := File{fd, name, nil, 0}    
+    return &f  // 这里不会像C，报错段错误提示。而是可以正常使用 f的地址.    
+}    
+a. c/c++中,局部变量是分配在栈里的,函数返回时栈被回收,所以不能返回局部变量的地址.  
+如果要返回地址,只能是在堆里分配的地址.    
+b. Go语言会自动决定把一个变量分配在堆上还是栈上,无论是普通变量,还是new变量, 编译器都会做"逃逸分析".  
+c. 逃逸分析主要依据的是变量的作用域, 即便是new一个局部变量,如果作用域没有逃出函数范围,也会分配在栈上.  
+https://segmentfault.com/a/1190000021584903    
 
 
 8.5  
