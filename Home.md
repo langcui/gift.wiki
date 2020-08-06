@@ -18,7 +18,18 @@ func NewFile(fd int, name string) *File {
 如果要返回地址,只能是在堆里分配的地址.    
 * b. Go语言会自动决定把一个变量分配在堆上还是栈上,无论是普通变量,还是new变量, 编译器都会做"逃逸分析".  
 * c. 逃逸分析主要依据的是变量的作用域, 即便是new一个局部变量,如果作用域没有逃出函数范围,也会分配在栈上.  
-https://segmentfault.com/a/1190000021584903    
+https://segmentfault.com/a/1190000021584903   
+  
+4 Go的两种分配原语 make 和 new 有何区别?    
+make 只用于切片,映射,通道,并且不返回指针.  
+new 返回指针, 下面的例子可以阐明两者的区别:  
+var p *[]int = new([]int) // 分配切片结构: *p == nil, 很少用到  
+var v []int = make([]int, 100) // 切片v现在引用了一个具有100个int元素的新数组  
+没必要的复杂用法:  
+var p *[]int = new([]int)  
+*p = make([]int, 100, 100)  
+常规用法:  
+v := make([]int, 100)  
 
 
 8.5  
