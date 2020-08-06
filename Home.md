@@ -51,6 +51,15 @@ map有两种返回值的用法，一个返回值和两个返回值, 比如,
  i := m["test"], 如果不存在则返回int的默认值 0  
 如何区分不存在和0呢? 用两个返回值的:  
  i, ok := m["test"];  // 如果存在,那么ok == true; 如果不存在,则 ok == false   
+
+8 打印, fmt   
+%v 可以打印任意类型的值,包括map,切片等    
+若想自己控制 %v 的打印方式, 只需要为该类型实现一个  String() string 的签名方法即可:  
+func (t *T) String() string {  
+    return fmt.Sprintf("%d/%g/%q", t.a, t.b, t.c)  
+}   
+fmt.Printf("%v\n", t) 就会自动调用上面这个方法  
+  
   
 8.5  
 1 如何导入当前项目下的包?  
