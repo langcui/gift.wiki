@@ -9,7 +9,8 @@ Go 函数的返回值或结果 “形参” 可被命名，并作为常规变量
 * a. 按时间倒序: 改成 float(score . timestamp)  
 * b. 按时间正序: 改成 float(score . (maxtimestamp - timestamp))  
   
-3 Go语言的"逃逸分析": 为什么函数可以返回一个局部变量的地址?     
+3 Go语言的"逃逸分析": 为什么函数可以返回一个局部变量的地址? 
+Go逃逸分析最基本的原则是：如果一个函数返回对一个变量的引用，那么它就会发生逃逸。    
 func NewFile(fd int, name string) *File {    
     f := File{fd, name, nil, 0}    
     return &f  // 这里不会像C，报错段错误提示。而是可以正常使用 f的地址.    
