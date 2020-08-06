@@ -26,6 +26,8 @@ func NewFile(fd int, name string) *File {
 * b. Go语言会自动决定把一个变量分配在堆上还是栈上,无论是普通变量,还是new变量, 编译器都会做"逃逸分析".  
 * c. 逃逸分析主要依据的是变量的作用域, 即便是new一个局部变量,如果作用域没有逃出函数范围,也会分配在栈上.  
 https://segmentfault.com/a/1190000021584903   
+
+go build -gcflags '-m -l' main.go  可以查看变量逃逸情况
   
 4 Go的两种分配原语 make 和 new 有何区别?    
 make 只用于切片,映射,通道,并且不返回指针.  
