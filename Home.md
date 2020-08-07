@@ -26,31 +26,32 @@ Go逃逸分析最基本的原则是：如果一个函数返回对一个变量的
 - 如果函数外部没有引用，则优先放到栈中; // 注意,这里是优先,不是必定  
 - 如果函数外部存在引用，则必定放到堆中;  
 针对第一条，可能放到堆上的情形：定义了一个很大的数组，需要申请的内存过大，超过了栈的存储能力。  
-
+```
 func NewFile(fd int, name string) *File {    
     f := File{fd, name, nil, 0}    
     return &f  // 这里不会像C，报错段错误提示。而是可以正常使用 f的地址.    
-}    
+}  
+```  
 * c/c++中,局部变量是分配在栈里的,函数返回时栈被回收,所以不能返回局部变量的地址.  
 如果要返回地址,只能是在堆里分配的地址.    
 * Go语言会自动决定把一个变量分配在堆上还是栈上,无论是普通变量,还是new变量, 编译器都会做"逃逸分析".  
 * 逃逸分析主要依据的是变量的作用域, 即便是new一个局部变量,如果作用域没有逃出函数范围,也会分配在栈上.  
 https://segmentfault.com/a/1190000021584903   
 
-go build -gcflags '-m -l' main.go  可以查看变量逃逸情况
+`go build -gcflags '-m -l' main.go  可以查看变量逃逸情况`
   
 ## 4 Go的两种分配原语 make 和 new 有何区别?    
 make 只用于切片,映射,通道,并且不返回指针.  
 new 返回指针, 下面的例子可以阐明两者的区别:  
-
-	`var p *[]int = new([]int) // 分配切片结构: *p == nil, 很少用到`  
-	`var v []int = make([]int, 100) // 切片v现在引用了一个具有100个int元素的新数组`  
-	`没必要的复杂用法:`  
-	`var p *[]int = new([]int)`  
-	`*p = make([]int, 100, 100)`  
-	`常规用法:`  
-	`v := make([]int, 100)`  
-
+```
+var p *[]int = new([]int) // 分配切片结构: *p == nil, 很少用到
+var v []int = make([]int, 100) // 切片v现在引用了一个具有100个int元素的新数组
+没必要的复杂用法:
+var p *[]int = new([]int)
+*p = make([]int, 100, 100)
+常规用法:
+v := make([]int, 100)
+```
 ## 5 go的数组和C的区别是什么?
 在Go中,  
 1. 数组是值.将一个数组赋值给另一个,会复制其所有元素    
@@ -66,20 +67,21 @@ https://learnku.com/docs/effective-go/2020/data/6243
 ## 7 映射 map  
 切片和映射都是引用类型，如果将映射传入函数，并且修改了该映射的内容，那么这个修改对调用者同样可见。    
 map有两种返回值的用法，一个返回值和两个返回值, 比如,  
- m := map[string] int  
- i := m["test"], 如果不存在则返回int的默认值 0  
+`m := map[string] int  `
+`i := m["test"], 如果不存在则返回int的默认值 0  `
 如何区分不存在和0呢? 用两个返回值的:  
- i, ok := m["test"];  // 如果存在,那么ok == true; 如果不存在,则 ok == false   
+ `i, ok := m["test"];  // 如果存在,那么ok == true; 如果不存在,则 ok == false   `
 
 ## 8 打印, fmt   
 %v 可以打印任意类型的值,包括map,切片等    
-i := 10; log.Printf("%v %T\n", &i, &i); 可以打印指针的地址  
+`i := 10; log.Printf("%v %T\n", &i, &i); 可以打印指针的地址  `
 若想自己控制 %v 的打印方式, 只需要为该类型实现一个  String() string 的签名方法即可:  
+```
 func (t *T) String() string {  
     return fmt.Sprintf("%d/%g/%q", t.a, t.b, t.c)  
 }   
 fmt.Printf("%v\n", t) 就会自动调用上面这个方法  
-  
+```
   
 # 8.5  
 ## 1 如何导入当前项目下的包?  
@@ -90,23 +92,28 @@ https://studygolang.com/articles/9273
 
 # 8.3  
 ## 1 如何读取 post 数据, 以及怎么用json解析请求数据?
-
-	`data, _ := ioutil.ReadAll(req.Body)  // 请求数据放在 req.Body里, 直接用 ioutil.ReadAll 读即可`
-	`req.Body.Close()`
-	`var g gift`
-	`err := json.Unmarshal([]byte(data), &g)`
+```
+data, _ := ioutil.ReadAll(req.Body)  // 请求数据放在 req.Body里, 直接用 ioutil.ReadAll 读即可
+req.Body.Close()
+var g gift
+err := json.Unmarshal([]byte(data), &g)
+```
 要注意的是 结构体 gift 里的需要解析的字段首字母一定要是大写的,否则json.Unmarshal会忽略该字段:    
+```
 　　　　type gift struct {  
 　　　　　　AuthorID string  
 　　　　　　Worth    string  
 　　　　　　Time     string  
 　　　　}  
+```
 并且对post请求参数里的大小写不敏感,比如下面的数据也能正常解析:  
-　　{"tIme":1234,"auThorID":345}
+　`　{"tIme":1234,"auThorID":345}`
 
 ## 2 redis   
+```
 　　sudo apt install redis-server  
 　　redis-server //启动server  
 　　redis-cli    //用客户端访问  
+```
 ## 3 mongodb  
 　　https://www.cnblogs.com/shileima/p/7823434.html
