@@ -68,13 +68,13 @@ https://learnku.com/docs/effective-go/2020/data/6243
 切片和映射都是引用类型，如果将映射传入函数，并且修改了该映射的内容，那么这个修改对调用者同样可见。    
 map有两种返回值的用法，一个返回值和两个返回值, 比如,  
 `m := map[string] int  `
-`i := m["test"], 如果不存在则返回int的默认值 0  `
+`i := m["test"], 如果不存在则返回int的默认值 0`    
 如何区分不存在和0呢? 用两个返回值的:  
  `i, ok := m["test"];  // 如果存在,那么ok == true; 如果不存在,则 ok == false   `
 
 ## 8 打印, fmt   
 %v 可以打印任意类型的值,包括map,切片等    
-`i := 10; log.Printf("%v %T\n", &i, &i); 可以打印指针的地址  `
+`i := 10; log.Printf("%v %T\n", &i, &i); 可以打印指针的地址`    
 若想自己控制 %v 的打印方式, 只需要为该类型实现一个  String() string 的签名方法即可:  
 ```
 func (t *T) String() string {  
