@@ -1,3 +1,11 @@
+# 8.11   
+## 1. 如何格式化 curl 返回的json?  
+```
+1.1 curl xxxx -s | python -m json.tool  // -s 是省略 curl打印的统计结果  
+1.2 curl xxxx -s | jq .  //需要先安装 jq  
+1.3 npm install -g json  
+    curl xxxx -s | json  
+```
 # 8.7   
 ## 1. 闭包, 匿名函数  
 闭包:说白了就是函数的嵌套,内层的函数可以使用外层函数的所有变量,即使外层函数已经执行完毕.  
