@@ -1,3 +1,7 @@
+# 8.13 docker
+## 1. docker运行时,如何多开一个终端进入?  
+答:可以使用docker exec 在运行的docker里执行命令:  
+`docker exec -it b804fa97d7f5  /bin/bash`    
 # 8.11   
 ## 1. 如何格式化 curl 返回的json?  
 ```
